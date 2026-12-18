@@ -3,16 +3,15 @@
 [![CI](https://github.com/alexwenzel/npm-html-dialog/actions/workflows/ci.yml/badge.svg)](https://github.com/alexwenzel/npm-html-dialog/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/html-dialog)](https://www.npmjs.com/package/html-dialog)
 
-A tiny (1.3 kB gzipped), dependency-free, promise-based wrapper around the native
+A tiny, dependency-free, promise-based wrapper around the native
 [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) element.
 Written in TypeScript, works with any framework or none.
 
 - **Tiny**: 1.15 kB min+brotli for everything, 0.86 kB if you only import `createDialog`. No dependencies. See [Size](#size).
-- **Native**: focus trapping, <kbd>Esc</kbd>, backdrop and top layer come from the browser.
+- **Native**: focus trapping, <kbd>Esc</kbd>, backdrop and top layer come from the browser. See [Browser support](#browser-support).
 - **Promise-based**: `const choice = await dialog.open()`.
-- **Safe by default**: strings are inserted as text, never as HTML.
-- **Accessible**: the dialog is labelled by its title and described by its content; `alert()` and `confirm()` use `role="alertdialog"`.
-- **Styleable**: you bring the CSS, there is none shipped.
+- **Accessible**: the dialog is labelled by its title and described by its content; `alert()` and `confirm()` use `role="alertdialog"`. See [Accessibility](#accessibility).
+- **Styleable**: you bring the CSS, there is none shipped. See [Styling](#styling).
 
 <p>
   <img src="docs/images/alert.png" width="240" alt="alert() dialog">
@@ -25,39 +24,51 @@ Written in TypeScript, works with any framework or none.
 
 ## Installation
 
+**npm**, for projects with a bundler (Vite, webpack, esbuild, …):
+
 ```sh
 npm i html-dialog
 ```
 
-```js
-import { createDialog, confirm } from 'html-dialog'
-```
-
-### Without a build step
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/html-dialog@0.1/dist/html-dialog.iife.js"></script>
-<script>
-    HtmlDialog.confirm('Delete this item?').then((ok) => console.log(ok))
-</script>
-```
-
-or as an ES module:
+**CDN as an ES module**, no build step. [jsDelivr](https://www.jsdelivr.com) is shown, [unpkg](https://unpkg.com) works the same way:
 
 ```html
 <script type="module">
-    import { confirm } from 'https://cdn.jsdelivr.net/npm/html-dialog@0.1/dist/html-dialog.js'
+    import { createDialog } from 'https://cdn.jsdelivr.net/npm/html-dialog@0.1/dist/html-dialog.js'
 </script>
 ```
 
-[unpkg](https://unpkg.com) works the same way. To self-host, download `html-dialog.js` or `html-dialog.iife.js`
-from the [GitHub release](https://github.com/alexwenzel/npm-html-dialog/releases).
+**CDN as a classic script**, no build step and no `type="module"`. Everything is available on the global `HtmlDialog`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/html-dialog@0.1/dist/html-dialog.iife.js"></script>
+```
+
+**Self-hosted**: download `html-dialog.js` (ES module) or `html-dialog.iife.js` (classic script) from the
+[GitHub release](https://github.com/alexwenzel/npm-html-dialog/releases), serve it yourself and use the same snippets
+as above with your own path:
+
+```html
+<script type="module">
+    import { createDialog } from '/assets/html-dialog.js'
+</script>
+```
 
 ## Quick start
 
-```js
-import { createDialog } from 'html-dialog'
+Everything is available in every setup, only the way you get hold of the functions differs:
 
+```js
+// npm, ES module from a CDN, self-hosted ES module
+import { createDialog, alert, confirm, prompt } from 'html-dialog' // or the CDN / self-hosted URL
+
+// classic script
+const { createDialog, alert, confirm, prompt } = HtmlDialog
+```
+
+The rest is the same everywhere:
+
+```js
 const dialog = createDialog({
     title: 'Delete item?',
     content: 'This cannot be undone.',
@@ -70,17 +81,24 @@ const dialog = createDialog({
 const choice = await dialog.open() // 'cancel' | 'delete' | '' (Escape)
 ```
 
+Top-level `await` needs an ES module. In a classic script use `.then()` or wrap it in an `async` function:
+
+```js
+dialog.open().then((choice) => console.log(choice))
+```
+
 The dialog is created immediately but only added to the DOM on the first `open()`.
 Buttons are submit buttons of a `<form method="dialog">` by default, so clicking one closes the dialog and its
 `value` becomes the result.
 
 ## Helpers
 
-Drop-in replacements for the browser's `alert`, `confirm` and `prompt`. They are tree-shakeable, remove themselves from the
-DOM afterwards and accept the same options as `createDialog` (except `content` and `buttons`), plus `okText` and `cancelText`.
+Drop-in replacements for the browser's `alert`, `confirm` and `prompt`. They are part of every build, remove themselves
+from the DOM afterwards and accept the same options as `createDialog` (except `content` and `buttons`), plus `okText` and
+`cancelText`. With a bundler they are tree-shakeable, so you only pay for the ones you import.
 
 ```js
-import { alert, confirm, prompt } from 'html-dialog'
+import { alert, confirm, prompt } from 'html-dialog' // classic script: HtmlDialog.alert(…)
 
 await alert('Saved.')
 
@@ -92,6 +110,12 @@ const name = await prompt('Your name?', {
     defaultValue: 'Ada',
     inputAttributes: { required: '', autocomplete: 'name' },
 }) // string, or null if cancelled
+```
+
+In a classic script, without `await`:
+
+```js
+HtmlDialog.confirm('Delete this item?').then((ok) => console.log(ok))
 ```
 
 | helper                       | resolves                                                    |
@@ -221,18 +245,6 @@ createDialog({ content: 'Hi', classNames: { dialog: 'my-dialog' } })
 
 See [demo/index.html](demo/index.html) for a runnable page (`npm run dev`).
 
-## Accessibility
-
-- The dialog is named by its title (`aria-labelledby`) and described by its content (`aria-describedby`). Give every dialog a `title`.
-- `alert()` and `confirm()` use `role="alertdialog"`. Set `role` yourself for custom alerts.
-- Modal dialogs trap focus, close with <kbd>Esc</kbd> and return focus to the previously focused element natively.
-- Use `autofocus` on the safest or most expected action; for destructive confirmations avoid focusing the destructive button.
-- Style focus indicators and respect `prefers-reduced-motion` in your own CSS.
-
-## Security
-
-`title` and `content` strings are inserted with `textContent`. Pass DOM nodes for rich content, or opt into `html: true` only with trusted or sanitized markup.
-
 ## Size
 
 | File                      | Minified | gzip   | brotli  |
@@ -255,17 +267,55 @@ What you get: fewer bytes to download and parse, nothing to audit or update besi
 
 All browsers with `HTMLDialogElement` (Chrome/Edge 37+, Firefox 98+, Safari 15.4+). `beforeClose` on <kbd>Esc</kbd> relies on the `cancel` event; some browsers may close on a repeated <kbd>Esc</kbd> regardless.
 
+## Accessibility
+
+- The dialog is named by its title (`aria-labelledby`) and described by its content (`aria-describedby`). Give every dialog a `title`.
+- `alert()` and `confirm()` use `role="alertdialog"`. Set `role` yourself for custom alerts.
+- Modal dialogs trap focus, close with <kbd>Esc</kbd> and return focus to the previously focused element natively.
+- Use `autofocus` on the safest or most expected action; for destructive confirmations avoid focusing the destructive button.
+- Style focus indicators and respect `prefers-reduced-motion` in your own CSS.
+
+## Security
+
+`title` and `content` strings are inserted with `textContent`. Pass DOM nodes for rich content, or opt into `html: true` only with trusted or sanitized markup.
+
 ## Development
+
+Node 22 (see `.nvmrc`). The tests run in a real Chromium via Playwright.
 
 ```sh
 npm ci
 npx playwright install chromium
-npm run dev        # demo
-npm test           # vitest in real Chromium, with coverage
-npm run lint && npm run typecheck && npm run build && npm run size
+npm run dev
 ```
 
-Release: `npm version minor && git push --follow-tags` – CI tests, publishes to npm and creates the GitHub release.
+| path              | what                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `src/`            | The library: `dialog.ts` (`createDialog`), `helpers.ts` (`alert`, `confirm`, `prompt`)    |
+| `test/`           | Vitest browser tests, coverage thresholds are enforced                                    |
+| `demo/index.html` | Runnable page that imports straight from `src/`; `npm run dev` serves it with live reload |
+
+| command             | what                                                                            |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`       | Serve the demo                                                                  |
+| `npm test`          | Run the tests once, with coverage (`npm run test:watch` to keep them running)   |
+| `npm run lint`      | ESLint and a Prettier check (`npm run format` fixes formatting)                 |
+| `npm run typecheck` | `tsc` without emitting                                                          |
+| `npm run build`     | Build `dist/` (ESM, IIFE and type declarations)                                 |
+| `npm run size`      | Check the built files against the budgets in `.size-limit.json` (needs a build) |
+| `npm run check`     | Everything CI runs, in the same order. Run this before opening a pull request.  |
+
+If a change makes the build bigger and you accept that, raise the budget in `.size-limit.json` and update the table in [Size](#size).
+
+### Release
+
+1. In the pull request: bump `version` in `package.json` and add the version to [CHANGELOG.md](CHANGELOG.md).
+2. Merge it.
+3. Tag the merge commit on `main` and push the tag: `git tag v0.1.3 && git push origin v0.1.3`.
+
+CI then runs all checks, publishes to npm (trusted publishing with provenance) and creates the GitHub release with
+`html-dialog.js` and `html-dialog.iife.js` attached. Changes that only touch documentation don't need a release;
+npmjs.com shows the new readme with the next one.
 
 ## License
 

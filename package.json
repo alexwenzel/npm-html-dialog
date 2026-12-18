@@ -28,7 +28,8 @@
         "typecheck": "tsc",
         "size": "size-limit",
         "prepublishOnly": "npm run build",
-        "check:types": "attw --pack . --profile esm-only"
+        "check:types": "attw --pack . --profile esm-only",
+        "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run size && publint && npm run check:types"
     },
     "repository": {
         "type": "git",
