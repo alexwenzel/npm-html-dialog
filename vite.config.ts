@@ -4,7 +4,14 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
     build: {
         target: 'es2020',
-        minify: true,
+        // Vite skips whitespace minification for `es` lib output, so Rolldown minifies both formats itself
+        minify: false,
+        rolldownOptions: {
+            output: {
+                minify: true,
+                generatedCode: { symbols: false },
+            },
+        },
         lib: {
             entry: 'src/index.ts',
             name: 'HtmlDialog',

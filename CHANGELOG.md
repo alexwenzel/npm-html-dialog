@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.2 - 2026-12-18
+
+### Changed
+
+- The ESM build is now fully minified (Vite left whitespace in `es` library output): 3702 B → 2931 B, brotli 1311 B → 1148 B
+- IIFE build no longer carries the `Symbol.toStringTag` module marker
+- Shorter error messages
+- size-limit budgets tightened (1.25 kB) and a tree-shaken `createDialog` check added (0.86 kB)
+
+### Docs
+
+- Readme documents the size and why the package stays small
+
 ## 0.1.1 - 2026-12-18
 
 ### Fixed

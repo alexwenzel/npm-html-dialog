@@ -3,10 +3,11 @@
 [![CI](https://github.com/alexwenzel/npm-html-dialog/actions/workflows/ci.yml/badge.svg)](https://github.com/alexwenzel/npm-html-dialog/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/html-dialog)](https://www.npmjs.com/package/html-dialog)
 
-A tiny (~1.4 kB gzipped), dependency-free, promise-based wrapper around the native
+A tiny (1.3 kB gzipped), dependency-free, promise-based wrapper around the native
 [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) element.
 Written in TypeScript, works with any framework or none.
 
+- **Tiny**: 1.15 kB min+brotli for everything, 0.86 kB if you only import `createDialog`. No dependencies. See [Size](#size).
 - **Native**: focus trapping, <kbd>Esc</kbd>, backdrop and top layer come from the browser.
 - **Promise-based**: `const choice = await dialog.open()`.
 - **Safe by default**: strings are inserted as text, never as HTML.
@@ -231,6 +232,24 @@ See [demo/index.html](demo/index.html) for a runnable page (`npm run dev`).
 ## Security
 
 `title` and `content` strings are inserted with `textContent`. Pass DOM nodes for rich content, or opt into `html: true` only with trusted or sanitized markup.
+
+## Size
+
+| File                      | Minified | gzip   | brotli  |
+| ------------------------- | -------- | ------ | ------- |
+| `html-dialog.js` (ESM)    | 2.9 kB   | 1.3 kB | 1.15 kB |
+| `html-dialog.iife.js`     | 2.9 kB   | 1.3 kB | 1.14 kB |
+| `import { createDialog }` | -        | -      | 0.86 kB |
+
+What keeps it small:
+
+- The browser does the work. Focus trap, <kbd>Esc</kbd>, backdrop and top layer come from `<dialog>`, so none of that code ships.
+- No runtime dependencies and no bundled CSS.
+- Both the ESM and the IIFE build are fully minified, with no polyfills or transpiled helpers (target ES2020).
+- `sideEffects: false` and ES modules, so bundlers drop what you don't import, e.g. `alert`, `confirm` and `prompt`.
+- The size is checked in CI with [size-limit](https://github.com/ai/size-limit); a growing build fails the pipeline.
+
+What you get: fewer bytes to download and parse, nothing to audit or update besides this package, and it works straight from a CDN without a build step.
 
 ## Browser support
 
