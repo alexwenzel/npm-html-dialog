@@ -1,4 +1,4 @@
-import type { ButtonOptions, Content, DialogInstance, DialogOptions } from './types'
+import type { ButtonOptions, Content, DialogInstance, DialogOptions } from './types.js'
 
 let uid = 0
 

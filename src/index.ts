@@ -1,6 +1,6 @@
-export { createDialog } from './dialog'
-export { alert, confirm, prompt } from './helpers'
-export type { HelperOptions, PromptOptions } from './helpers'
+export { createDialog } from './dialog.js'
+export { alert, confirm, prompt } from './helpers.js'
+export type { HelperOptions, PromptOptions } from './helpers.js'
 export type {
     ButtonEventHandlers,
     ButtonOptions,
@@ -8,4 +8,4 @@ export type {
     DialogClassNames,
     DialogInstance,
     DialogOptions,
-} from './types'
+} from './types.js'

@@ -1,6 +1,6 @@
 {
     "name": "html-dialog",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "A tiny, dependency-free wrapper around the native HTML <dialog> element",
     "type": "module",
     "main": "./dist/html-dialog.js",
@@ -27,7 +27,8 @@
         "format": "prettier --write .",
         "typecheck": "tsc",
         "size": "size-limit",
-        "prepublishOnly": "npm run build"
+        "prepublishOnly": "npm run build",
+        "check:types": "attw --pack . --profile esm-only"
     },
     "repository": {
         "type": "git",
@@ -50,6 +51,7 @@
         "node": ">=20"
     },
     "devDependencies": {
+        "@arethetypeswrong/cli": "^0.18.6",
         "@eslint/js": "^10.0.1",
         "@size-limit/preset-small-lib": "^14.3.0",
         "@vitest/browser-playwright": "^5.1.0",
