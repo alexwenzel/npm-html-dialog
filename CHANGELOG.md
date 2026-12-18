@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `npm run check` runs everything CI runs, in the same order
+
+### Docs
+
+- Readme restructured: features first, then installation (npm, CDN as ES module, CDN as classic script, self-hosted), quick start and helpers for every setup, API, recipes, details per feature
+- Development section rewritten: project layout, commands, size budget, release steps
+
 ## 0.1.2 - 2026-12-18
 
 ### Changed
