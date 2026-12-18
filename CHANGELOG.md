@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 - 2026-12-18
+
+### Fixed
+
+- Type declarations now resolve under `moduleResolution: node16` / `nodenext` (relative imports in `.d.ts` carry `.js` extensions); previously all exports were typed `any` (#3)
+- Build checks declarations under `nodenext`, CI runs `@arethetypeswrong/cli`
+
 ## 0.1.0 - unreleased
 
 Rewrite in TypeScript. **Breaking**, see [MIGRATION.md](MIGRATION.md).

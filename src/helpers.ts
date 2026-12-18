@@ -1,5 +1,5 @@
-import { createDialog } from './dialog'
-import type { DialogOptions } from './types'
+import { createDialog } from './dialog.js'
+import type { DialogOptions } from './types.js'
 
 export interface HelperOptions extends Partial<Omit<DialogOptions, 'content' | 'buttons'>> {
     /** @default 'OK' */
