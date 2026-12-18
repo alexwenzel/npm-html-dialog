@@ -1,4 +1,5 @@
 [
-    { "path": "dist/html-dialog.js", "limit": "2 kB" },
-    { "path": "dist/html-dialog.iife.js", "limit": "2 kB" }
+    { "path": "dist/html-dialog.js", "limit": "1.25 kB" },
+    { "path": "dist/html-dialog.js", "import": "{ createDialog }", "limit": "0.95 kB" },
+    { "path": "dist/html-dialog.iife.js", "limit": "1.25 kB" }
 ]

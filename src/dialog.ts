@@ -28,7 +28,7 @@ const createButton = (options: ButtonOptions, dialog: DialogInstance, signal: Ab
 }
 
 export const createDialog = (options: DialogOptions): DialogInstance => {
-    if (options.content == null) throw new Error('html-dialog: "content" is required')
+    if (options.content == null) throw new Error('html-dialog: content required')
 
     const { classNames = {}, modal = true, closeOnEscape = true, html } = options
     const id = `html-dialog-${++uid}`
@@ -61,7 +61,7 @@ export const createDialog = (options: DialogOptions): DialogInstance => {
     let destroyed = false
 
     const assertAlive = () => {
-        if (destroyed) throw new Error('html-dialog: dialog has been destroyed')
+        if (destroyed) throw new Error('html-dialog: destroyed')
     }
 
     const settle = () => {

@@ -1,6 +1,6 @@
 {
     "name": "html-dialog",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "A tiny, dependency-free wrapper around the native HTML <dialog> element",
     "type": "module",
     "main": "./dist/html-dialog.js",
