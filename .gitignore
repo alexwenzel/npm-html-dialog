@@ -241,3 +241,6 @@ Temporary Items
 # build output
 dist/
 coverage/
+
+# Claude Code local settings (Prettier only reads this file, not nested .gitignore files)
+.claude/settings.local.json
