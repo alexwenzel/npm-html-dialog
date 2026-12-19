@@ -51,6 +51,17 @@
     "engines": {
         "node": ">=20"
     },
+    "devEngines": {
+        "runtime": {
+            "name": "node",
+            "version": ">=22.19",
+            "onFail": "error"
+        },
+        "packageManager": {
+            "name": "npm",
+            "onFail": "error"
+        }
+    },
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.6",
         "@eslint/js": "^10.0.1",
@@ -64,7 +75,7 @@
         "size-limit": "^14.3.0",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.72.1",
-        "vite": "^8.3.6",
+        "vite": "^8.4.4",
         "vitest": "^5.1.0"
     }
 }
