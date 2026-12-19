@@ -281,7 +281,8 @@ All browsers with `HTMLDialogElement` (Chrome/Edge 37+, Firefox 98+, Safari 15.4
 
 ## Development
 
-Node 22 (see `.nvmrc`). The tests run in a real Chromium via Playwright.
+Node 22.19 or newer (`.nvmrc` pins 22, `devEngines` in `package.json` enforces the minimum). The tests run in a
+real Chromium via Playwright. Agents: see [AGENTS.md](AGENTS.md).
 
 ```sh
 npm ci
